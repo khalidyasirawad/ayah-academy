@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="512" viewBox="0 0 1200 512" fill="none">
+  <defs>
+    <linearGradient id="brand" x1="46" y1="50" x2="464" y2="466" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#173B67"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="220" fill="url(#brand)"/>
+  <circle cx="256" cy="256" r="192" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M256 108 270 145 307 159 270 173 256 210 242 173 205 159 242 145 256 108Z" fill="#D6B978"/>
+  <path d="M112 235C160 212 211 215 246 235V354C207 333 160 331 112 352V235Z" fill="#F8FAFC"/>
+  <path d="M400 235C352 212 301 215 266 235V354C305 333 352 331 400 352V235Z" fill="#F8FAFC"/>
+  <path d="M256 236V355" stroke="#D6B978" stroke-width="8" stroke-linecap="round"/>
+  <path d="M139 263C169 252 198 255 220 266M139 292C169 281 198 284 220 295M373 263C343 252 314 255 292 266M373 292C343 281 314 284 292 295" stroke="#93C5FD" stroke-width="7" stroke-linecap="round"/>
+  <text x="1120" y="270" text-anchor="end" fill="#173B67" font-family="IBM Plex Sans Arabic, Arial, sans-serif" font-size="116" font-weight="700" direction="rtl">أكاديمية آية</text>
+  <text x="1120" y="350" text-anchor="end" fill="#64748B" font-family="IBM Plex Sans Arabic, Arial, sans-serif" font-size="38" font-weight="500" direction="rtl">بوابتك للتعلّم والتميّز</text>
+</svg>

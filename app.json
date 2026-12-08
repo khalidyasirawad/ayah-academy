@@ -1,0 +1,100 @@
+{
+  "expo": {
+    "name": "أكاديمية آية",
+    "slug": "ayah-academy",
+    "version": "1.0.0",
+    "description": "بوابة تعليمية عربية لأكاديمية آية لمتابعة الدروس والجدول والتواصل مع المعلمين.",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "ayah",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "com.ayahacademy.app",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ExpoLocalization_forcesRTL": true,
+        "CFBundleLocalizations": [
+          "ar"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.ayahacademy.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#173B67",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "server",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "headers": {
+            "Cross-Origin-Embedder-Policy": "credentialless",
+            "Cross-Origin-Opener-Policy": "same-origin"
+          }
+        }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": true,
+          "supportedLocales": [
+            "ar"
+          ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#173B67",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 176
+        }
+      ],
+      "expo-sqlite",
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "نحتاج إلى الوصول إلى مكتبة الوسائط لاختيار فيديو تعليمي ومشاركته مع طلاب المدرسة.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-status-bar",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "headers": {
+          "Cross-Origin-Embedder-Policy": "credentialless",
+          "Cross-Origin-Opener-Policy": "same-origin"
+        },
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "supportsRTL": true,
+      "forcesRTL": true,
+      "eas": {
+        "projectId": "afe6831b-0542-419f-9bd0-94a356c55e12"
+      }
+    },
+    "owner": "khalidyasir"
+  }
+}
