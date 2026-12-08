@@ -52,7 +52,7 @@ Videos are stored in private storage. Viewing links are temporary and expire aft
 
 Information is retained as long as needed to operate the account and service, meet school recordkeeping and security needs, or comply with applicable law and provider requirements. Backups may remain for a period determined by the service provider.
 
-**The app does not currently offer in-app self-service account deletion.** To request access to, correction of, or deletion of your information, contact [the privacy email](mailto:khalody11166@gmail.com) or the school administration. The administration will review the request and verify the requester’s identity. Some information may need to be retained as required by law or for legitimate school purposes. Before publishing the app in stores, the Academy must provide a working contact and process for handling deletion requests.
+**The app does not currently offer in-app self-service account deletion.** To request deletion of your account and associated data, use the [account deletion request page](https://khalidyasirawad.github.io/ayah-academy/delete-account.html) or contact [the privacy email](mailto:khalody11166@gmail.com). The administration will review the request and verify the requester’s identity. Some information may need to be retained as required by law or for legitimate school purposes. The Academy must complete an in-app account deletion path before publishing the app in stores.
 
 ## 7. Students Under the Age of Majority
 
