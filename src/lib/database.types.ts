@@ -1,6 +1,9 @@
 export type UserRole = 'student' | 'teacher' | 'admin';
 export type ProgressStatus = 'not_started' | 'in_progress' | 'completed';
 export type PostType = 'news' | 'video';
+export type InstitutionType = 'ayah' | 'external';
+export type AccessStatus = 'pending' | 'approved' | 'rejected';
+export type PaidVideoOrderStatus = 'pending' | 'approved' | 'rejected';
 
 type TableShape<Row, Insert, Update = Partial<Insert>> = {
   Row: Row;
@@ -14,7 +17,38 @@ export type Profile = {
   email: string | null;
   full_name: string;
   role: UserRole;
+  institution_type: InstitutionType;
+  external_state: string | null;
+  external_school: string | null;
+  grade_level: string | null;
+  contact_phone: string | null;
+  access_status: AccessStatus;
+  access_reviewed_at: string | null;
+  access_reviewed_by: string | null;
   created_at: string;
+};
+
+export type PaidVideo = {
+  id: string;
+  title: string;
+  description: string;
+  storage_path: string;
+  price_amount: number;
+  currency: string;
+  is_published: boolean;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type PaidVideoOrder = {
+  id: string;
+  video_id: string;
+  user_id: string;
+  status: PaidVideoOrderStatus;
+  created_at: string;
+  reviewed_at: string | null;
+  reviewed_by: string | null;
 };
 
 export type Subject = {
@@ -120,7 +154,40 @@ export type Database = {
     Tables: {
       profiles: TableShape<
         Profile,
-        Pick<Profile, 'id' | 'full_name'> & Partial<Pick<Profile, 'email' | 'role' | 'created_at'>>
+        Pick<Profile, 'id' | 'full_name'> &
+          Partial<
+            Pick<
+              Profile,
+              | 'email'
+              | 'role'
+              | 'institution_type'
+              | 'external_state'
+              | 'external_school'
+              | 'grade_level'
+              | 'contact_phone'
+              | 'access_status'
+              | 'access_reviewed_at'
+              | 'access_reviewed_by'
+              | 'created_at'
+            >
+          >
+      >;
+      paid_videos: TableShape<
+        PaidVideo,
+        Pick<PaidVideo, 'title' | 'storage_path' | 'price_amount' | 'created_by'> &
+          Partial<
+            Pick<
+              PaidVideo,
+              'id' | 'description' | 'currency' | 'is_published' | 'created_at' | 'updated_at'
+            >
+          >
+      >;
+      paid_video_orders: TableShape<
+        PaidVideoOrder,
+        Pick<PaidVideoOrder, 'video_id' | 'user_id'> &
+          Partial<
+            Pick<PaidVideoOrder, 'id' | 'status' | 'created_at' | 'reviewed_at' | 'reviewed_by'>
+          >
       >;
       subjects: TableShape<
         Subject,
@@ -213,6 +280,10 @@ export type Database = {
       is_conversation_member: {
         Args: { _conversation_id: string };
         Returns: boolean;
+      };
+      review_external_registration: {
+        Args: { _user_id: string; _status: 'approved' | 'rejected' };
+        Returns: undefined;
       };
     };
     Enums: Record<string, never>;

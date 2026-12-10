@@ -12,15 +12,22 @@ type AuthContextValue = {
   loading: boolean;
   profileError: string | null;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (
-    fullName: string,
-    email: string,
-    password: string,
-    teacherDetails?: { subject: string; workEmail: string; phone: string },
-  ) => Promise<boolean>;
+  signUp: (input: SignUpInput) => Promise<boolean>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   refreshProfile: () => Promise<void>;
+};
+
+export type SignUpInput = {
+  fullName: string;
+  email: string;
+  password: string;
+  institutionType: 'ayah' | 'external';
+  state?: string;
+  school?: string;
+  gradeLevel?: string;
+  phone?: string;
+  teacherDetails?: { subject: string; workEmail: string; phone: string };
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -101,20 +108,29 @@ export function AuthProvider({ children }: PropsWithChildren) {
       const { error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
     },
-    async signUp(fullName, email, password, teacherDetails) {
+    async signUp(input) {
       const client = requireSupabase();
       const { data, error } = await client.auth.signUp({
-        email,
-        password,
+        email: input.email,
+        password: input.password,
         options: {
           data: {
-            full_name: fullName,
-            account_type: teacherDetails ? 'teacher' : 'student',
-            ...(teacherDetails
+            full_name: input.fullName,
+            institution_type: input.institutionType,
+            account_type: input.teacherDetails ? 'teacher' : 'student',
+            ...(input.institutionType === 'external'
               ? {
-                  teacher_subject: teacherDetails.subject,
-                  teacher_work_email: teacherDetails.workEmail,
-                  teacher_phone: teacherDetails.phone,
+                  external_state: input.state,
+                  external_school: input.school,
+                  grade_level: input.gradeLevel,
+                  contact_phone: input.phone || null,
+                }
+              : {}),
+            ...(input.teacherDetails
+              ? {
+                  teacher_subject: input.teacherDetails.subject,
+                  teacher_work_email: input.teacherDetails.workEmail,
+                  teacher_phone: input.teacherDetails.phone,
                 }
               : {}),
           },

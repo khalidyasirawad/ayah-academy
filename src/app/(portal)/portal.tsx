@@ -24,6 +24,15 @@ import { errorMessage, requireSupabase } from '@/lib/supabase';
 import { useAuth } from '@/providers/auth-provider';
 
 type PostKind = 'news' | 'video';
+type ExternalEnrollment = {
+  id: string;
+  email: string | null;
+  full_name: string;
+  external_state: string | null;
+  external_school: string | null;
+  grade_level: string | null;
+  contact_phone: string | null;
+};
 const maxVideoBytes = 50 * 1024 * 1024;
 const allowedVideoTypes = new Set([
   'video/mp4',
@@ -41,6 +50,8 @@ export default function PortalScreen() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [managedPosts, setManagedPosts] = useState<SchoolPost[]>([]);
   const [teacherApplication, setTeacherApplication] = useState<TeacherApplication | null>(null);
+  const [externalEnrollments, setExternalEnrollments] = useState<ExternalEnrollment[]>([]);
+  const [reviewingEnrollmentId, setReviewingEnrollmentId] = useState('');
   const [subjectId, setSubjectId] = useState('');
   const [lessonId, setLessonId] = useState('');
   const [postToDelete, setPostToDelete] = useState<SchoolPost | null>(null);
@@ -104,6 +115,25 @@ export default function PortalScreen() {
     }
   }, [profile?.id]);
 
+  const loadExternalEnrollments = useCallback(async () => {
+    if (profile?.role !== 'admin') return;
+    try {
+      const { data, error: requestsError } = await requireSupabase()
+        .from('profiles')
+        .select(
+          'id, email, full_name, external_state, external_school, grade_level, contact_phone',
+        )
+        .eq('institution_type', 'external')
+        .eq('access_status', 'pending')
+        .order('created_at', { ascending: true });
+      if (requestsError) throw requestsError;
+      setExternalEnrollments(data);
+    } catch (loadError) {
+      setNoticeKind('error');
+      setNotice(errorMessage(loadError));
+    }
+  }, [profile?.role]);
+
   useEffect(() => {
     if (profile?.role === 'student') return;
     const timer = setTimeout(() => void loadCurriculum(), 0);
@@ -120,6 +150,11 @@ export default function PortalScreen() {
     const timer = setTimeout(() => void loadTeacherApplication(), 0);
     return () => clearTimeout(timer);
   }, [loadTeacherApplication]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => void loadExternalEnrollments(), 0);
+    return () => clearTimeout(timer);
+  }, [loadExternalEnrollments]);
 
   async function pickVideo() {
     setNotice('');
@@ -267,6 +302,26 @@ export default function PortalScreen() {
     }
   }
 
+  async function reviewExternalEnrollment(userId: string, status: 'approved' | 'rejected') {
+    setReviewingEnrollmentId(userId);
+    setNotice('');
+    try {
+      const { error: reviewError } = await requireSupabase().rpc('review_external_registration', {
+        _user_id: userId,
+        _status: status,
+      });
+      if (reviewError) throw reviewError;
+      setExternalEnrollments((current) => current.filter((entry) => entry.id !== userId));
+      setNoticeKind('success');
+      setNotice(status === 'approved' ? 'تم اعتماد طلب الانضمام.' : 'تم رفض طلب الانضمام.');
+    } catch (reviewError) {
+      setNoticeKind('error');
+      setNotice(errorMessage(reviewError));
+    } finally {
+      setReviewingEnrollmentId('');
+    }
+  }
+
   async function handleSignOut() {
     setNotice('');
     try {
@@ -304,6 +359,58 @@ export default function PortalScreen() {
             </Text>
           </View>
         </Panel>
+      ) : null}
+      {profile?.role === 'admin' ? (
+        <View style={styles.postsSection}>
+          <View style={styles.postsHeading}>
+            <Text style={styles.postsCount}>{externalEnrollments.length}</Text>
+            <View style={styles.postsHeadingText}>
+              <Text style={styles.postsTitle}>طلبات المدارس الأخرى</Text>
+              <Text style={styles.postsSubtitle}>اعتماد الوصول إلى محتوى أكاديمية آية</Text>
+            </View>
+          </View>
+          {externalEnrollments.length === 0 ? (
+            <Panel>
+              <Text style={styles.studentBody}>لا توجد طلبات انضمام معلّقة.</Text>
+            </Panel>
+          ) : null}
+          {externalEnrollments.map((request) => (
+            <Panel key={request.id}>
+              <Text style={styles.postTitle}>{request.full_name}</Text>
+              <Text style={styles.teacherProfileValue}>البريد: {request.email ?? 'غير متاح'}</Text>
+              <Text style={styles.teacherProfileValue}>
+                المدرسة: {request.external_school ?? 'غير محددة'}
+              </Text>
+              <Text style={styles.teacherProfileValue}>
+                الولاية: {request.external_state ?? 'غير محددة'}
+              </Text>
+              <Text style={styles.teacherProfileValue}>
+                الصف: {request.grade_level ?? 'غير محدد'}
+              </Text>
+              {request.contact_phone ? (
+                <Text style={styles.teacherProfileValue}>الهاتف: {request.contact_phone}</Text>
+              ) : null}
+              <View style={styles.confirmActions}>
+                <View style={styles.confirmAction}>
+                  <SchoolButton
+                    label="اعتماد"
+                    onPress={() => void reviewExternalEnrollment(request.id, 'approved')}
+                    loading={reviewingEnrollmentId === request.id}
+                    disabled={Boolean(reviewingEnrollmentId)}
+                  />
+                </View>
+                <View style={styles.confirmAction}>
+                  <SchoolButton
+                    label="رفض"
+                    onPress={() => void reviewExternalEnrollment(request.id, 'rejected')}
+                    secondary
+                    disabled={Boolean(reviewingEnrollmentId)}
+                  />
+                </View>
+              </View>
+            </Panel>
+          ))}
+        </View>
       ) : null}
       {isTeacher && teacherApplication ? (
         <Panel style={styles.teacherProfilePanel}>

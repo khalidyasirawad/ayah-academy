@@ -1,6 +1,6 @@
 # Ayah Academy App Privacy Policy
 
-**Effective and last updated:** November 28, 2026<br>
+**Effective and last updated:** December 10, 2026<br>
 **Responsible organization:** Ayah academy<br>
 **Privacy contact:** [khalody11166@gmail.com](mailto:khalody11166@gmail.com)
 
@@ -11,9 +11,11 @@ This policy explains what information the Ayah Academy app processes, why it is 
 Depending on how you use the app, we may process:
 
 - **Account information:** Full name, email address, and account type and role. Supabase Auth handles email/password sign-in and password-reset functions.
+- **External-school access requests:** State, school name, grade or class, optional phone number, request status, and review information. These accounts cannot access app content until approved by an administrator.
 - **Teacher applications:** Subject or specialty, work email, phone number, application status, and review information. Applicants do not receive teacher permissions until approved by the school administration.
 - **Educational activity:** Lessons and subjects viewed, student lesson progress, and class-schedule information such as grade, subject, time, and room.
 - **Content and communications:** Post titles and text, comments, private messages, and educational video files uploaded by teachers. The current video upload limit is 50 MB; supported video formats are those accepted by the app.
+- **Paid-video requests:** The requested video, access-request status, and review information. Payment is arranged manually outside the app through WhatsApp; the app does not process electronic payments.
 - **Operational information:** Sign-in session information stored locally on the device, and technical information that hosting providers may process to operate and protect their services.
 
 When publishing educational content, an authorized teacher or administrator can select a video from the device’s media library. The current app version does not request location, camera, or microphone permissions.
@@ -25,6 +27,7 @@ We use information to:
 - Create accounts, authenticate users, and support password recovery.
 - Provide lessons, curriculum, schedules, and student progress tracking.
 - Review teacher applications and manage account roles and the teacher directory.
+- Review external-school access requests and paid-video access requests.
 - Publish school content and provide comments and student-teacher messaging.
 - Stream videos, operate and maintain the service, respond to requests and issues, protect accounts, and meet legal obligations.
 
@@ -40,7 +43,7 @@ We use information to:
 
 We do not sell personal information. The current app version does not include independent advertising or behavioral analytics tools.
 
-Supabase processes account, content, and communication data for authentication, database, storage, and real-time services. Apple or Google may process information related to app downloads and store use under their own privacy policies. We may disclose information when required by law or to protect users and the service.
+Supabase processes account, content, communication, and request data for authentication, database, storage, and real-time services. When you choose to request a paid video, the app opens WhatsApp with a prefilled request message that includes the video title; information you send through WhatsApp is subject to WhatsApp’s privacy policy. The app does not process payments or card details. Apple or Google may process information related to app downloads and store use under their own privacy policies. We may disclose information when required by law or to protect users and the service.
 
 Data storage locations, processing, and backup retention depend on the school’s Supabase project settings and the provider’s practices. The Academy should select the project region and review provider terms before release.
 
@@ -50,7 +53,7 @@ Videos are stored in private storage. Viewing links are temporary and expire aft
 
 ## 6. Retention and Deletion
 
-Information is retained as long as needed to operate the account and service, meet school recordkeeping and security needs, or comply with applicable law and provider requirements. Backups may remain for a period determined by the service provider.
+Account, external-school application, and paid-video request information is retained as long as needed to operate the service, review requests, and manage accounts, or to comply with applicable law and provider requirements. Backups may remain for a period determined by the service provider.
 
 **The app does not currently offer in-app self-service account deletion.** To request deletion of your account and associated data, use the [account deletion request page](https://khalidyasirawad.github.io/ayah-academy/delete-account.html) or contact [the privacy email](mailto:khalody11166@gmail.com). The administration will review the request and verify the requester’s identity. Some information may need to be retained as required by law or for legitimate school purposes. The Academy must complete an in-app account deletion path before publishing the app in stores.
 

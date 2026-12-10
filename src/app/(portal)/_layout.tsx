@@ -1,5 +1,6 @@
 import { Redirect, Tabs } from 'expo-router';
 import { Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { schoolColors } from '@/components/school-ui';
 import { Fonts } from '@/constants/theme';
@@ -16,8 +17,10 @@ const icons: Record<string, string> = {
 
 export default function PortalLayout() {
   const { session, profile, loading } = useAuth();
+  const insets = useSafeAreaInsets();
   if (loading) return null;
   if (!session || !profile) return <Redirect href="/" />;
+  if (profile.access_status !== 'approved') return <Redirect href="/access-pending" />;
 
   return (
     <Tabs
@@ -26,9 +29,9 @@ export default function PortalLayout() {
         tabBarActiveTintColor: schoolColors.accent,
         tabBarInactiveTintColor: schoolColors.textSecondary,
         tabBarStyle: {
-          height: 66,
+          height: 66 + insets.bottom,
           paddingTop: 6,
-          paddingBottom: 7,
+          paddingBottom: Math.max(insets.bottom, 7),
           borderTopColor: schoolColors.border,
           backgroundColor: '#ffffff',
         },

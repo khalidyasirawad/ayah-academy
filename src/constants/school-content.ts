@@ -1,3 +1,5 @@
+export const paidVideoWhatsappNumber = '249129959572';
+
 export const programs = [
   {
     grade: 'المرحلة المتوسطة · مثال',
